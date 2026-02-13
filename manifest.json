@@ -5,7 +5,8 @@
   "description": "Click to reveal IMDb ratings on Netflix episodes.",
   "permissions": ["activeTab", "scripting"],
   "host_permissions": [
-    "https://www.omdbapi.com/*"
+    "https://www.omdbapi.com/*",
+    "https://api.themoviedb.org/*"
   ],
   "content_scripts": [
     {
