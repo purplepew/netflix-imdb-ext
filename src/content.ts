@@ -31,9 +31,19 @@ function createButton(episodeNum: string): HTMLButtonElement {
     const result = await fetchEpisodeRating(info.showName, info.season, episodeNum);
 
     if (result) {
-      btn.innerText = `IMDb: ${result.rating}`;
+      // Example: "IMDb: 8.5/10" or "TMDB: 7.2/10"
+      btn.innerText = `${result.source}: ${result.rating}`;
       btn.title = `${result.votes} votes`;
-      btn.style.backgroundColor = "#f5c518";
+      
+      // Optional: Color code them? 
+      // Yellow for IMDb, Green for TMDB
+      if (result.source === "IMDb") {
+          btn.style.backgroundColor = "#f5c518"; // Yellow
+          btn.style.color = "#000000";
+      } else {
+          btn.style.backgroundColor = "#01b4e4"; // TMDB Blue
+          btn.style.color = "#ffffff";
+      }
     } else {
       btn.innerText = "N/A";
       btn.style.backgroundColor = "#ccc";
